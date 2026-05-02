@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="مساعد ذكاء اصطناعي موجه للفهم الذاتي في C: شرح، تفكيك، تفسير ذاتي، وربط بالتطبيق.">
+    <title>AI للفهم - C التعليمية</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/themes.css">
+    <link rel="stylesheet" href="assets/css/ai.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/default.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+</head>
+<body>
+    <a class="skip-link" href="#mainContent">تخطي إلى المحتوى الرئيسي</a>
+
+    <header class="header" id="header">
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-brand">
+                    <div class="logo">C التعليمية</div>
+                    <span class="logo-subtitle">الإنترنت في خدمة المعلم</span>
+                </div>
+                <button class="nav-toggle" aria-label="قائمة التنقل" id="navToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html" class="nav-link">الرئيسية</a></li>
+                    <li><a href="unit.html" class="nav-link">الوحدة التعليمية</a></li>
+                    <li><a href="ai.html" class="nav-link active">AI للفهم</a></li>
+                    <li><a href="assess.html" class="nav-link">التقييمات</a></li>
+                    <li><a href="lab3d.html" class="nav-link">مختبر البرمجة بالكتل</a></li>
+                    <li><a href="about.html" class="nav-link">حول المشروع</a></li>
+                </ul>
+                <button class="theme-toggle" id="themeToggle" aria-label="تبديل الثيم">
+                    <span class="theme-icon">🌙</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main id="mainContent" tabindex="-1">
+        <nav class="breadcrumb">
+            <div class="container">
+                <ul class="breadcrumb-list">
+                    <li class="breadcrumb-item"><a href="index.html">الرئيسية</a></li>
+                    <li class="breadcrumb-separator">/</li>
+                    <li class="breadcrumb-item active">AI للفهم</li>
+                </ul>
+            </div>
+        </nav>
+
+        <section class="ai-header">
+            <div class="container">
+                <h1 class="ai-title">مساعد AI للفهم الذاتي</h1>
+                <p class="ai-subtitle">هذه الصفحة صممت لكي تساعد الطالب على الفهم، التفسير الذاتي، ثم الانتقال إلى التطبيق في المختبر.</p>
+                <div class="section-cue tone-secondary">
+                    <div class="cue-symbol">✦</div>
+                    <div class="cue-copy">
+                        <span class="cue-label">AI يشرح ولا ينجز عنك</span>
+                        <p>اسأل عن الفكرة، اطلب مثالاً قصيراً، ثم اكتب بنفسك ماذا تعلّمت وكيف ستستخدمه داخل المختبر.</p>
+                        <div class="cue-points">
+                            <span class="cue-point">اسأل بوضوح</span>
+                            <span class="cue-point">اطلب تفسيراً</span>
+                            <span class="cue-point">اكتب فهمك</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="ai-guidance">
+            <div class="container">
+                <div class="overview-grid">
+                    <article class="resource-card" data-symbol="◌">
+                        <h3>قبل أن تسأل</h3>
+                        <p>صف المشكلة بكلماتك: ماذا يدخل المستخدم؟ ماذا يجب أن يخرج البرنامج؟ وما الخطوة التي لا تفهمها؟</p>
+                    </article>
+                    <article class="resource-card" data-symbol="✦">
+                        <h3>بعد الإجابة</h3>
+                        <p>أجب عن السؤال: <strong>ماذا تعلّمت؟</strong> ثم فسّر الفكرة بكلماتك قبل الانتقال للمرحلة التالية.</p>
+                    </article>
+                    <article class="resource-card" data-symbol="↗">
+                        <h3>الانتقال الطبيعي</h3>
+                        <p>بعد الفهم الذاتي انتقل إلى المختبر لبناء الحل، ثم إلى صفحة التقييم لفحص البنية والتفكير.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="ai-main">
+            <div class="container">
+                <div class="ai-layout">
+                    <aside class="ai-modes-panel">
+                        <h2 class="panel-title">كيف تستخدم الصفحة؟</h2>
+                        <div class="modes-list">
+                            <button class="mode-btn active" data-mode="explain">
+                                <span class="mode-icon">📘</span>
+                                <span class="mode-name">فهم مفهوم</span>
+                            </button>
+                            <button class="mode-btn" data-mode="generate">
+                                <span class="mode-icon">🧠</span>
+                                <span class="mode-name">فك مثال</span>
+                            </button>
+                            <button class="mode-btn" data-mode="debug">
+                                <span class="mode-icon">🔍</span>
+                                <span class="mode-name">افهم الخطأ</span>
+                            </button>
+                            <button class="mode-btn" data-mode="improve">
+                                <span class="mode-icon">🗣️</span>
+                                <span class="mode-name">فسّر حلّك</span>
+                            </button>
+                        </div>
+
+                        <div class="proxy-status" id="proxyStatus">
+                            <div class="status-indicator" id="statusIndicator"></div>
+                            <span id="statusText">جاري التحقق...</span>
+                        </div>
+
+                        <div class="security-warning" id="securityWarning" style="display: none;">
+                            <strong>تنبيه تقني:</strong>
+                            <p>الصفحة تعمل فقط عبر واجهة خلفية آمنة. لا توجد مفاتيح API داخل المتصفح.</p>
+                        </div>
+
+                        <div class="learning-card" data-symbol="◎">
+                            <h3>المخرجات المتوقعة</h3>
+                            <ul class="learning-list">
+                                <li id="modeOutcome">أشرح الفكرة بكلماتي بعد كل إجابة.</li>
+                                <li>أربط الشرح بمهمة تطبيقية في المختبر.</li>
+                                <li>أنتقل إلى التقييم بعد بناء حل أستطيع تفسيره.</li>
+                            </ul>
+                        </div>
+
+                        <div class="learning-card" data-symbol="↗">
+                            <h3>تسلسل التعلم</h3>
+                            <div class="path-steps compact">
+                                <span class="path-step">تعلم</span>
+                                <span class="path-step active-step">AI</span>
+                                <span class="path-step">مختبر</span>
+                                <span class="path-step">تقييم</span>
+                            </div>
+                            <div class="stage-actions compact-actions">
+                                <a href="unit.html" class="btn btn-secondary">ارجع إلى الوحدة</a>
+                                <a href="lab3d.html" class="btn btn-primary">انتقل إلى المختبر</a>
+                            </div>
+                        </div>
+                    </aside>
+
+                    <section class="ai-chat-area">
+                        <div class="chat-header">
+                            <h2 id="currentModeTitle">فهم مفهوم</h2>
+                            <p id="currentModeDescription">اطلب شرحاً مركزاً ثم أعد الشرح بكلماتك. الهدف هو الفهم لا النسخ.</p>
+                        </div>
+
+                        <div class="chat-messages" id="chatMessages" aria-live="polite">
+                            <div class="message bot-message">
+                                <div class="message-avatar">🤖</div>
+                                <div class="message-content">
+                                    <p>مرحباً. اكتب ما الذي تريد فهمه في C، وسأشرح لك بطريقة مختصرة ثم أطلب منك تفسيراً ذاتياً.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <section class="reflection-panel" aria-labelledby="reflectionHeading">
+                            <div class="reflection-header">
+                                <h3 id="reflectionHeading">ماذا تعلّمت؟</h3>
+                                <p id="selfCheckPrompt">بعد كل إجابة، اكتب ما فهمته بكلماتك أنت، ثم اذكر كيف ستستخدمه في المختبر.</p>
+                            </div>
+                            <label for="learningReflection">الفكرة التي أصبحت أوضح لك</label>
+                            <textarea id="learningReflection" class="message-input reflection-textarea" rows="3" placeholder="مثال: فهمت أن if تُستخدم عندما أحتاج اتخاذ قرار بناءً على شرط..."></textarea>
+
+                            <label for="selfExplanation">اشرح الحل أو الفكرة بكلماتك</label>
+                            <textarea id="selfExplanation" class="message-input reflection-textarea" rows="3" placeholder="اكتب شرحك الذاتي هنا. المطلوب تفسير وليس نسخاً من الرد."></textarea>
+
+                            <div class="stage-actions">
+                                <button class="btn btn-primary" type="button" id="saveLearningReflection">حفظ الفهم</button>
+                                <a href="lab3d.html" class="btn btn-secondary">طبّق في المختبر</a>
+                            </div>
+                            <div class="reflection-status" id="reflectionStatus" aria-live="polite"></div>
+                        </section>
+
+                        <div class="chat-input-area">
+                            <div class="inline-hint">
+                                <span class="hint-symbol">◎</span>
+                                <p>جرّب هذا النمط: ابدأ بسؤال عن الفكرة، ثم اطلب مثالاً صغيراً، ثم اختم بكتابة: ماذا تعلّمت؟ وكيف سأطبقه؟</p>
+                            </div>
+
+                            <div class="quick-suggestions" id="quickSuggestions"></div>
+
+                            <div class="code-editor-section" id="codeEditorSection" style="display: none;">
+                                <label for="codeInput">الصق الكود إذا كان الشرح يحتاجه</label>
+                                <textarea
+                                    id="codeInput"
+                                    class="code-input"
+                                    placeholder="الصق كود C هنا..."
+                                    dir="ltr"
+                                    spellcheck="false"></textarea>
+                            </div>
+
+                            <div class="input-wrapper">
+                                <textarea
+                                    id="messageInput"
+                                    class="message-input"
+                                    placeholder="اكتب سؤالك بصيغة تساعد على الفهم..."
+                                    rows="1"></textarea>
+                                <button class="send-btn" id="sendBtn" type="button" aria-label="إرسال">
+                                    <span>→</span>
+                                </button>
+                            </div>
+
+                            <div class="input-actions">
+                                <button class="action-btn" id="clearChat" type="button">مسح</button>
+                                <button class="action-btn" id="saveChat" type="button">حفظ</button>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4 class="footer-title">AI للفهم</h4>
+                    <p class="footer-description">الهدف من هذه الصفحة هو الشرح والتفسير الذاتي ثم الانتقال للتطبيق.</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 الإنترنت في خدمة المعلم - جميع الحقوق محفوظة</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/config.js"></script>
+    <script src="assets/js/ai-client.js"></script>
+    <script src="assets/vendor/three-fallback.min.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script src="assets/js/three-scene.js"></script>
+    <script src="assets/js/ai.js"></script>
+</body>
+</html>
+
+

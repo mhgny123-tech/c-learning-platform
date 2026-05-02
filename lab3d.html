@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="مختبر برمجة بالكتل موجه تربوياً مع سيناريوهات حقيقية: معدل، آلة حاسبة، شروط، وحلقات.">
+    <title>المختبر الموجه - C التعليمية</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/themes.css">
+    <link rel="stylesheet" href="assets/css/lab3d.css">
+</head>
+<body>
+    <a class="skip-link" href="#mainContent">تخطي إلى المحتوى الرئيسي</a>
+    <!-- Header -->
+    <header class="header" id="header">
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-brand">
+                    <div class="logo">C التعليمية</div>
+                    <span class="logo-subtitle">الانترنت في خدمة المعلم</span>
+                </div>
+                <button class="nav-toggle" aria-label="قائمة التنقل" id="navToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html" class="nav-link">الرئيسية</a></li>
+                    <li><a href="unit.html" class="nav-link">الوحدة التعليمية</a></li>
+                    <li><a href="ai.html" class="nav-link">مساعد الذكاء الاصطناعي</a></li>
+                    <li><a href="assess.html" class="nav-link">التقييمات</a></li>
+                    <li><a href="lab3d.html" class="nav-link active">مختبر البرمجة بالكتل</a></li>
+                    <li><a href="about.html" class="nav-link">حول المشروع</a></li>
+                </ul>
+                <button class="theme-toggle" id="themeToggle" aria-label="تبديل الثيم">
+                    <span class="theme-icon">🌙</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main id="mainContent" tabindex="-1">
+    <!-- Main Lab Section - Full Width -->
+    <section class="lab-main">
+        <!-- Top Bar -->
+        <div class="lab-topbar">
+            <div class="topbar-right">
+                <h1 class="lab-title">🧩 مختبر البرمجة بالكتل</h1>
+                <div class="lab-meta">
+                    <span>السيناريو الحالي: <strong id="currentScenarioName">اختر سيناريو</strong></span>
+                    <span>عدد الكتل: <strong id="blockCounter">0</strong></span>
+                </div>
+            </div>
+            <div class="topbar-center">
+                <div class="examples-dropdown">
+                    <button class="btn btn-secondary" id="examplesBtn">
+                        📚 أمثلة جاهزة
+                        <span class="dropdown-arrow">▼</span>
+                    </button>
+                    <div class="dropdown-menu" id="examplesMenu">
+                        <div class="dropdown-section">أمثلة أساسية</div>
+                        <button data-example="hello">👋 مرحباً بالعالم</button>
+                        <button data-example="greeting">🙋 برنامج الترحيب</button>
+                        <button data-example="variables">📦 المتغيرات</button>
+                        <div class="dropdown-section">العمليات الحسابية</div>
+                        <button data-example="calculator">🔢 آلة حاسبة بسيطة</button>
+                        <button data-example="average">📊 حساب المعدل</button>
+                        <button data-example="area">📐 مساحة المستطيل</button>
+                        <div class="dropdown-section">الحلقات</div>
+                        <button data-example="loop">🔁 العد من 1 إلى 10</button>
+                        <button data-example="sum">➕ مجموع الأرقام</button>
+                        <button data-example="multiplication">✖️ جدول الضرب</button>
+                        <div class="dropdown-section">الشروط</div>
+                        <button data-example="evenodd">🔀 زوجي أم فردي</button>
+                        <button data-example="grade">🎓 تقييم الدرجة</button>
+                        <button data-example="max">🏆 الأكبر بين رقمين</button>
+                    </div>
+                </div>
+            </div>
+            <div class="topbar-left">
+                <button class="btn btn-secondary" id="clearWorkspace">🗑️ مسح الكل</button>
+                <button class="btn btn-secondary" id="undoAction">↩️ تراجع</button>
+            </div>
+        </div>
+
+        <section class="lab-guide" aria-label="المسار الإرشادي">
+            <div class="guide-summary">
+                <div>
+                    <div class="guide-badge">تطبيق موجه</div>
+                    <h2 id="currentScenarioTitle">اختر مسألة تطبيقية للبدء</h2>
+                    <p id="currentScenarioDescription">اختر واحداً من السيناريوهات الأربعة، وستظهر لك خطوات العمل والتلميحات اللازمة دون تحميل زائد.</p>
+                    <div class="hero-signal-row" aria-label="مؤشرات المختبر">
+                        <span class="signal-pill"><span class="signal-mark">◌</span>خطوات مرتبة</span>
+                        <span class="signal-pill"><span class="signal-mark">✦</span>تلميحات متدرجة</span>
+                        <span class="signal-pill"><span class="signal-mark">↗</span>تركيز على الحل</span>
+                    </div>
+                </div>
+                <div class="guide-actions">
+                    <button class="btn btn-primary" id="loadScenario" type="button">حمّل السيناريو</button>
+                    <button class="btn btn-secondary" id="nextHint" type="button">أظهر التلميح التالي</button>
+                    <button class="btn btn-secondary" id="nextStep" type="button">أكملت الخطوة</button>
+                    <a class="btn btn-secondary" href="assess.html">انتقل إلى التقييم</a>
+                </div>
+            </div>
+
+            <div class="guide-scenarios" role="list">
+                <button class="guide-scenario-btn active" type="button" data-scenario="average">معدل الدرجات</button>
+                <button class="guide-scenario-btn" type="button" data-scenario="calculator">آلة حاسبة</button>
+                <button class="guide-scenario-btn" type="button" data-scenario="conditions">الشروط</button>
+                <button class="guide-scenario-btn" type="button" data-scenario="loops">الحلقات</button>
+            </div>
+
+            <div class="guide-grid">
+                <div class="guide-panel" data-symbol="◌">
+                    <h3>الخطوات</h3>
+                    <ol class="guide-steps" id="guideSteps"></ol>
+                    <div class="guide-progress-text" id="currentStepLabel">الخطوة الحالية: 1 / 1</div>
+                </div>
+                <div class="guide-panel" data-symbol="✦">
+                    <h3>التلميح الحالي</h3>
+                    <p id="scenarioHint">اختر سيناريو لتظهر التلميحات التدريجية.</p>
+                    <div class="guide-focus" id="scenarioFocus"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Content Area -->
+        <div class="lab-content">
+            <!-- Blocks Sidebar -->
+            <aside class="blocks-sidebar">
+                <div class="sidebar-header">
+                    <h3>📦 الكتل</h3>
+                </div>
+                <div class="blocks-list">
+                    <!-- 1. الإخراج -->
+                    <div class="block-group">
+                        <div class="group-header" data-group="output">
+                            <span class="group-color" style="background: #10b981;"></span>
+                            <span>الإخراج <small>Output</small></span>
+                            <span class="group-toggle">−</span>
+                        </div>
+                        <div class="group-blocks" id="output-blocks">
+                            <div class="block-item" draggable="true" data-block-type="print" data-category="output">
+                                <span class="block-icon">📝</span> اطبع نص <small>WriteLine</small>
+                            </div>
+                            <div class="block-item" draggable="true" data-block-type="print-var" data-category="output">
+                                <span class="block-icon">📊</span> اطبع متغير <small>WriteLine</small>
+                            </div>
+                            <div class="block-item" draggable="true" data-block-type="print-line" data-category="output">
+                                <span class="block-icon">➖</span> سطر فارغ <small>WriteLine()</small>
+                            </div>
+                            <div class="block-item" draggable="true" data-block-type="print-concat" data-category="output">
+                                <span class="block-icon">🔗</span> اطبع نص + متغير
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2. المتغيرات -->
+                    <div class="block-group">
+                        <div class="group-header" data-group="variables">
+                            <span class="group-color" style="background: #f59e0b;"></span>
+                            <span>المتغيرات <small>Variables</small></span>
+                            <span class="group-toggle">−</span>
+                        </div>
+                        <div class="group-blocks" id="variables-blocks">
+                            <div class="block-item" draggable="true" data-block-type="var-string" data-category="variables">
+                                <span class="block-icon">🔤</span> متغير نصي <small>string</small>
+                            </div>
+                            <div class="block-item" draggable="true" data-block-type="var-int" data-category="variables">
+                                <span class="block-icon">🔢</span> متغير رقمي <small>int</small>
+                            </div>
+                            <div class="block-item" draggable="true" data-block-type="var-double" data-category="variables">
+                                <span class="block-icon">🔣</span> متغير عشري <small>double</small>
+                            </div>
+                            <div class="block-item" draggable="true" data-block-type="var-bool" data-category="variables">
+                                <span class="block-icon">✅</span> متغير منطقي <small>bool</small>
+                            </div>
+                            <div class="block-item" draggable="true" data-block-type="set-var" data-category="variables">
+                                <span class="block-icon">📝</span> عيّن قيمة <small>=</small>
+                            </div>
+                            <div class="block-item" draggable="true" data-block-type="increment" data-category="variables">
+                                <span class="block-icon">⬆️</span> زيادة <small>++</small>
+                            </div>
+                            <div class="block-item" draggable="true" data-block-type="decrement" data-category="variables">
+                                <span class="block-icon">⬇️</span> إنقاص <small>--</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3. الإدخال -->
+                    <div class="block-group">
+                        <div class="group-header" data-group="input">
+                            <span class="group-color" style="background: #3b82f6;"></span>
+                            <span>الإدخال <small>Input</small></span>
+                            <span class="group-toggle">−</span>
+                        </div>
+                        <div class="group-blocks" id="input-blocks">
+                            <div class="block-item" draggable="true" data-block-type="read-text" data-category="input">
+                                <span class="block-icon">✏️</span> اقرأ نص <small>ReadLine</small>
+                            </div>
+                            <div class="block-item" draggable="true" data-block-type="read-number" data-category="input">
+                                <span class="block-icon">🔢</span> اقرأ رقم <small>int.Parse</small>
+                            </div>
+                            <div class="block-item" draggable="true" data-block-type="read-double" data-category="input">
+                                <span class="block-icon">🔣</span> اقرأ عشري <small>double.Parse</small>
+                            </div>
+                            <div class="block-item" draggable="true" data-block-type="read-char" data-category="input">
+                                <span class="block-icon">🔤</span> اقرأ حرف <small>ReadKey</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4. العمليات الحسابية -->
+                    <div class="block-group">
+                        <div class="group-header" data-group="math">
+                            <span class="group-color" style="background: #8b5cf6;"></span>
+                            <span>العمليات الحسابية <small>Math</small></span>
+                            <span class="group-toggle">−</span>
+                        </div>
+                        <div class="group-blocks" id="math-blocks">
+                            <div class="block-item" draggable="true" data-block-type="math-add" data-category="math">
+                                <span class="block-icon">➕</span> جمع <small>+</small>
+                            </div>
+                            <div class="block-item" draggable="true" data-block-type="math-subtract" data-category="math">
+                                <span class="block-icon">➖</span> طرح <small>-</small>
+                            </div>
+                            <div class="block-item" draggable="true" data-block-type="math-multiply" data-category="math">
+                                <span class="block-icon">✖️</span> ضرب <small>*</small>
+                            </div>
+                            <div class="block-item" draggable="true" data-block-type="math-divide" data-category="math">
+                                <span class="block-icon">➗</span> قسمة <small>/</small>
+                            </div>
+                            <div class="block-item" draggable="true" data-block-type="math-mod" data-category="math">
+                                <span class="block-icon">%</span> باقي القسمة <small>%</small>
+                            </div>
+                            <div class="block-item" draggable="true" data-block-type="math-power" data-category="math">
+                                <span class="block-icon">^</span> أس <small>Math.Pow</small>
+                            </div>
+                            <div class="block-item" draggable="true" data-block-type="math-sqrt" data-category="math">
+                                <span class="block-icon">√</span> جذر تربيعي <small>Math.Sqrt</small>
+                            </div>
+                            <div class="block-item" draggable="true" data-block-type="math-abs" data-category="math">
+                                <span class="block-icon">|x|</span> قيمة مطلقة <small>Math.Abs</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 5. التحكم -->
+                    <div class="block-group">
+                        <div class="group-header" data-group="control">
+                            <span class="group-color" style="background: #ec4899;"></span>
+                            <span>التحكم <small>Control</small></span>
+                            <span class="group-toggle">−</span>
+                        </div>
+                        <div class="group-blocks" id="control-blocks">
+                            <div class="block-item" draggable="true" data-block-type="if" data-category="control">
+                                <span class="block-icon">❓</span> إذا (شرط) <small>if</small>
+                            </div>
+                            <div class="block-item" draggable="true" data-block-type="if-else" data-category="control">
+                                <span class="block-icon">🔀</span> إذا / وإلا <small>if-else</small>
+                            </div>
+                            <div class="block-item" draggable="true" data-block-type="for-loop" data-category="control">
+                                <span class="block-icon">🔁</span> كرر (من - إلى) <small>for</small>
+                            </div>
+                            <div class="block-item" draggable="true" data-block-type="while-loop" data-category="control">
+                                <span class="block-icon">🔄</span> كرر طالما <small>while</small>
+                            </div>
+                            <div class="block-item" draggable="true" data-block-type="break" data-category="control">
+                                <span class="block-icon">🛑</span> توقف <small>break</small>
+                            </div>
+                            <div class="block-item" draggable="true" data-block-type="continue" data-category="control">
+                                <span class="block-icon">⏭️</span> تابع <small>continue</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 6. النصوص -->
+                    <div class="block-group">
+                        <div class="group-header" data-group="text">
+                            <span class="group-color" style="background: #f97316;"></span>
+                            <span>النصوص <small>String</small></span>
+                            <span class="group-toggle">−</span>
+                        </div>
+                        <div class="group-blocks" id="text-blocks">
+                            <div class="block-item" draggable="true" data-block-type="text-length" data-category="text">
+                                <span class="block-icon">📏</span> طول النص <small>.Length</small>
+                            </div>
+                            <div class="block-item" draggable="true" data-block-type="text-upper" data-category="text">
+                                <span class="block-icon">🔠</span> أحرف كبيرة <small>.ToUpper()</small>
+                            </div>
+                            <div class="block-item" draggable="true" data-block-type="text-lower" data-category="text">
+                                <span class="block-icon">🔡</span> أحرف صغيرة <small>.ToLower()</small>
+                            </div>
+                            <div class="block-item" draggable="true" data-block-type="text-contains" data-category="text">
+                                <span class="block-icon">🔍</span> يحتوي على <small>.Contains()</small>
+                            </div>
+                            <div class="block-item" draggable="true" data-block-type="text-concat" data-category="text">
+                                <span class="block-icon">🔗</span> دمج نصين <small>+</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Workspace Area -->
+            <section class="workspace-area" aria-label="منطقة العمل">
+                <div class="workspace" id="workspace">
+                    <div class="workspace-hint" id="workspaceHint">
+                        <div class="hint-icon">👆</div>
+                        <p>اسحب الكتل من القائمة الجانبية وأفلتها هنا</p>
+                        <p class="hint-small">أو اختر مثال جاهز من الأعلى</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Code Panel -->
+            <aside class="code-panel">
+                <div class="code-panel-header">
+                    <h3>💻 كود C</h3>
+                    <div class="header-buttons">
+                        <button class="btn btn-success run-btn-top" id="runCode" title="تشغيل (F5)">
+                            ▶️ تشغيل
+                        </button>
+                        <button class="btn btn-primary copy-btn" id="copyCode">
+                            📋 نسخ الكود
+                        </button>
+                    </div>
+                </div>
+                <div class="code-editor">
+                    <pre><code id="generatedCode">// ابدأ ببناء برنامجك!
+// اسحب الكتل إلى منطقة البناء
+
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        // الكود سيظهر هنا
+    }
+}</code></pre>
+                </div>
+            </aside>
+        </div>
+    </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="lab-footer">
+        <div class="footer-tips">
+            <span>💡</span>
+            <span>نصيحة: انسخ الكود واستخدمه في Visual Studio لتجربته فعلياً</span>
+        </div>
+    </footer>
+
+    <!-- Output Modal -->
+    <div class="output-modal" id="outputModal" role="dialog" aria-modal="true" aria-labelledby="outputModalTitle">
+        <div class="modal-overlay" data-modal-close></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="outputModalTitle">📺 نتيجة التشغيل</h2>
+                <button class="modal-close" type="button" data-modal-close aria-label="إغلاق">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="output-screen" id="outputScreen" aria-live="polite">
+                    <!-- النتيجة تظهر هنا -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" type="button" data-modal-close>إغلاق</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/vendor/three-fallback.min.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script src="assets/js/three-scene.js"></script>
+    <script src="assets/js/lab3d.js"></script>
+</body>
+</html>
+
+

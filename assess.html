@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="تقييمات C مع تغذية راجعة ذكية، تلميحات متدرجة، وفحص بنيوي للمهام العملية.">
+    <title>التقييمات - C التعليمية</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/themes.css">
+    <link rel="stylesheet" href="assets/css/assess.css">
+</head>
+<body>
+    <a class="skip-link" href="#mainContent">تخطي إلى المحتوى الرئيسي</a>
+
+    <header class="header" id="header">
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-brand">
+                    <div class="logo">C التعليمية</div>
+                    <span class="logo-subtitle">الإنترنت في خدمة المعلم</span>
+                </div>
+                <button class="nav-toggle" aria-label="قائمة التنقل" id="navToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html" class="nav-link">الرئيسية</a></li>
+                    <li><a href="unit.html" class="nav-link">الوحدة التعليمية</a></li>
+                    <li><a href="ai.html" class="nav-link">AI للفهم</a></li>
+                    <li><a href="assess.html" class="nav-link active">التقييمات</a></li>
+                    <li><a href="lab3d.html" class="nav-link">مختبر البرمجة بالكتل</a></li>
+                    <li><a href="about.html" class="nav-link">حول المشروع</a></li>
+                </ul>
+                <button class="theme-toggle" id="themeToggle" aria-label="تبديل الثيم">
+                    <span class="theme-icon">🌙</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main id="mainContent" tabindex="-1">
+        <nav class="breadcrumb">
+            <div class="container">
+                <ul class="breadcrumb-list">
+                    <li class="breadcrumb-item"><a href="index.html">الرئيسية</a></li>
+                    <li class="breadcrumb-separator">/</li>
+                    <li class="breadcrumb-item active">التقييمات</li>
+                </ul>
+            </div>
+        </nav>
+
+        <section class="assess-header">
+            <div class="container">
+                <h1 class="assess-title">التقييمات والتغذية الراجعة</h1>
+                <p class="assess-subtitle">الهدف هنا ليس فقط معرفة الصحيح والخاطئ، بل فهم بنية الحل، الاستفادة من التلميحات، وتحسين التفكير البرمجي.</p>
+                <div class="section-cue tone-warm">
+                    <div class="cue-symbol">◎</div>
+                    <div class="cue-copy">
+                        <span class="cue-label">طريقة الاستخدام الأفضل</span>
+                        <p>افحص الحل على مراحل: اقرأ التلميح، راجع البنية، ثم عدّل الكود قبل طلب محاولة جديدة. التقييم هنا جزء من التعلم لا مرحلة منفصلة عنه.</p>
+                        <div class="cue-points">
+                            <span class="cue-point">تلميح متدرج</span>
+                            <span class="cue-point">فحص بنيوي</span>
+                            <span class="cue-point">تحسين ثم إعادة محاولة</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="assess-main">
+            <div class="container">
+                <div class="assessment-notice" data-symbol="✦">
+                    <div class="path-steps">
+                        <span class="path-step">وحدة</span>
+                        <span class="path-step">AI</span>
+                        <span class="path-step">مختبر</span>
+                        <span class="path-step active-step">تقييم</span>
+                        <span class="path-step">تأمل</span>
+                    </div>
+                    <p>أكمل هذا الترتيب: افهم الفكرة، طبّقها، ثم تعال إلى هنا لفحص بنية الحل والتغذية الراجعة.</p>
+                </div>
+
+                <div class="assess-tabs">
+                    <button class="assess-tab active" data-tab="quizzes">اختبارات الفهم</button>
+                    <button class="assess-tab" data-tab="practical">مهام تطبيقية</button>
+                    <button class="assess-tab" data-tab="rubric">معايير التقييم</button>
+                    <button class="assess-tab" data-tab="analytics">التحليلات</button>
+                </div>
+
+                <div class="assess-content active" id="quizzes-tab">
+                    <h2>اختبارات الفهم</h2>
+
+                    <div class="quiz-container" id="quiz1" data-symbol="◌">
+                        <h3>اختبار 1: منطق البرنامج</h3>
+                        <div class="quiz-question">
+                            <p><strong>س1:</strong> لماذا نحتاج متغيراً في برنامج حساب المعدل؟</p>
+                            <div class="quiz-options">
+                                <label><input type="radio" name="q1" value="a"> فقط لتزيين الكود</label>
+                                <label><input type="radio" name="q1" value="b"> لتخزين الدرجات أو الناتج واستخدامها لاحقاً</label>
+                                <label><input type="radio" name="q1" value="c"> لإغلاق البرنامج</label>
+                            </div>
+                        </div>
+                        <div class="quiz-question">
+                            <p><strong>س2:</strong> إذا كان البرنامج يحتاج قراراً بناءً على الدرجة، فما البنية الأنسب؟</p>
+                            <div class="quiz-options">
+                                <label><input type="radio" name="q2" value="a"> for</label>
+                                <label><input type="radio" name="q2" value="b"> if</label>
+                                <label><input type="radio" name="q2" value="c"> Console.WriteLine</label>
+                            </div>
+                        </div>
+                        <div class="task-actions">
+                            <button class="btn btn-primary" type="button" data-submit-quiz="quiz1">إرسال الإجابات</button>
+                            <button class="btn btn-secondary" type="button" data-show-quiz-hint="quiz1">أظهر تلميحاً</button>
+                        </div>
+                        <div class="hint-panel" id="quiz1-hint" aria-live="polite"></div>
+                        <div class="quiz-result" id="quiz1-result" aria-live="polite"></div>
+                    </div>
+
+                    <div class="quiz-container" id="quiz2" data-symbol="◎">
+                        <h3>اختبار 2: الاختيار بين الشرط والحلقة</h3>
+                        <div class="quiz-question">
+                            <p><strong>س1:</strong> متى أستخدم حلقة <code>for</code>؟</p>
+                            <div class="quiz-options">
+                                <label><input type="radio" name="q3" value="a"> عندما أحتاج تكرار خطوة عدداً معروفاً من المرات</label>
+                                <label><input type="radio" name="q3" value="b"> عندما أحتاج إدخال اسم فقط</label>
+                                <label><input type="radio" name="q3" value="c"> عندما أريد حفظ ملف</label>
+                            </div>
+                        </div>
+                        <div class="quiz-question">
+                            <p><strong>س2:</strong> في آلة حاسبة بسيطة تجمع رقمين، ما التسلسل المنطقي الأدق؟</p>
+                            <div class="quiz-options">
+                                <label><input type="radio" name="q4" value="a"> طباعة الناتج ثم قراءة الرقمين</label>
+                                <label><input type="radio" name="q4" value="b"> قراءة الرقمين ثم الحساب ثم طباعة الناتج</label>
+                                <label><input type="radio" name="q4" value="c"> كتابة شرط دون مدخلات</label>
+                            </div>
+                        </div>
+                        <div class="task-actions">
+                            <button class="btn btn-primary" type="button" data-submit-quiz="quiz2">إرسال الإجابات</button>
+                            <button class="btn btn-secondary" type="button" data-show-quiz-hint="quiz2">أظهر تلميحاً</button>
+                        </div>
+                        <div class="hint-panel" id="quiz2-hint" aria-live="polite"></div>
+                        <div class="quiz-result" id="quiz2-result" aria-live="polite"></div>
+                    </div>
+                </div>
+
+                <div class="assess-content" id="practical-tab">
+                    <h2>مهام تطبيقية حقيقية</h2>
+
+                    <div class="task-container" data-symbol="↗">
+                        <h3>المهمة 1: متوسط ثلاث درجات</h3>
+                        <p class="task-description">اكتب برنامجاً يقرأ ثلاث درجات، ثم يحسب المتوسط ويعرضه. المطلوب هنا ليس فقط الناتج، بل أيضاً وجود بنية واضحة للمدخلات والمعالجة والإخراج.</p>
+                        <div class="task-structure">
+                            <strong>فحص بنيوي مطلوب:</strong>
+                            <ul>
+                                <li>ثلاث قراءات من المستخدم أو ما يعادلها.</li>
+                                <li>متغيرات مناسبة للدرجات أو للمعدل.</li>
+                                <li>عملية حسابية تتضمن القسمة على 3.</li>
+                                <li>إخراج يوضح أن الناتج هو المعدل.</li>
+                            </ul>
+                        </div>
+                        <div class="task-editor">
+                            <textarea id="average-code" class="task-code" dir="ltr" spellcheck="false">using System;
+
+class Program
+{
+    static void Main()
+    {
+        // اكتب الحل هنا
+    }
+}</textarea>
+                        </div>
+                        <div class="task-actions">
+                            <button class="btn btn-primary" type="button" data-check-task="average">افحص البنية</button>
+                            <button class="btn btn-secondary" type="button" data-show-task-hint="average">أظهر تلميحاً</button>
+                        </div>
+                        <div class="hint-panel" id="average-hint" aria-live="polite"></div>
+                        <div class="task-result" id="average-result" aria-live="polite"></div>
+                    </div>
+
+                    <div class="task-container" data-symbol="⌘">
+                        <h3>المهمة 2: آلة حاسبة بسيطة</h3>
+                        <p class="task-description">اكتب برنامجاً يقرأ رقمين ويحسب مجموعهما ثم يطبع النتيجة بشكل مفهوم.</p>
+                        <div class="task-structure">
+                            <strong>فحص بنيوي مطلوب:</strong>
+                            <ul>
+                                <li>قراءتان واضحتان من المستخدم.</li>
+                                <li>متغير للناتج.</li>
+                                <li>عملية جمع.</li>
+                                <li>إخراج يوضح أن القيمة المطبوعة هي الناتج.</li>
+                            </ul>
+                        </div>
+                        <div class="task-editor">
+                            <textarea id="calculator-code" class="task-code" dir="ltr" spellcheck="false">using System;
+
+class Program
+{
+    static void Main()
+    {
+        // اكتب الحل هنا
+    }
+}</textarea>
+                        </div>
+                        <div class="task-actions">
+                            <button class="btn btn-primary" type="button" data-check-task="calculator">افحص البنية</button>
+                            <button class="btn btn-secondary" type="button" data-show-task-hint="calculator">أظهر تلميحاً</button>
+                        </div>
+                        <div class="hint-panel" id="calculator-hint" aria-live="polite"></div>
+                        <div class="task-result" id="calculator-result" aria-live="polite"></div>
+                    </div>
+
+                    <div class="task-container" data-symbol="✦">
+                        <h3>المهمة 3: قرار شرطي</h3>
+                        <p class="task-description">اكتب برنامجاً يقرأ درجة الطالب ثم يطبع رسالة مناسبة إذا كانت الدرجة نجاحاً أو تحتاج دعماً.</p>
+                        <div class="task-structure">
+                            <strong>فحص بنيوي مطلوب:</strong>
+                            <ul>
+                                <li>قراءة درجة من المستخدم.</li>
+                                <li>شرط <code>if</code> أو <code>if-else</code>.</li>
+                                <li>رسالتان مختلفتان على الأقل.</li>
+                                <li>ربط واضح بين الشرط والرسالة.</li>
+                            </ul>
+                        </div>
+                        <div class="task-editor">
+                            <textarea id="conditions-code" class="task-code" dir="ltr" spellcheck="false">using System;
+
+class Program
+{
+    static void Main()
+    {
+        // اكتب الحل هنا
+    }
+}</textarea>
+                        </div>
+                        <div class="task-actions">
+                            <button class="btn btn-primary" type="button" data-check-task="conditions">افحص البنية</button>
+                            <button class="btn btn-secondary" type="button" data-show-task-hint="conditions">أظهر تلميحاً</button>
+                        </div>
+                        <div class="hint-panel" id="conditions-hint" aria-live="polite"></div>
+                        <div class="task-result" id="conditions-result" aria-live="polite"></div>
+                    </div>
+
+                    <div class="task-container" data-symbol="▣">
+                        <h3>المهمة 4: حلقة تكرار</h3>
+                        <p class="task-description">اكتب برنامجاً يطبع الأعداد من 1 إلى 10 أو ينشئ جدول ضرب بسيطاً. المطلوب أن يظهر من الكود أنك تفهم معنى التكرار.</p>
+                        <div class="task-structure">
+                            <strong>فحص بنيوي مطلوب:</strong>
+                            <ul>
+                                <li>حلقة <code>for</code> أو <code>while</code>.</li>
+                                <li>متغير عداد واضح.</li>
+                                <li>إخراج داخل التكرار.</li>
+                                <li>حد بداية ونهاية واضحان.</li>
+                            </ul>
+                        </div>
+                        <div class="task-editor">
+                            <textarea id="loops-code" class="task-code" dir="ltr" spellcheck="false">using System;
+
+class Program
+{
+    static void Main()
+    {
+        // اكتب الحل هنا
+    }
+}</textarea>
+                        </div>
+                        <div class="task-actions">
+                            <button class="btn btn-primary" type="button" data-check-task="loops">افحص البنية</button>
+                            <button class="btn btn-secondary" type="button" data-show-task-hint="loops">أظهر تلميحاً</button>
+                        </div>
+                        <div class="hint-panel" id="loops-hint" aria-live="polite"></div>
+                        <div class="task-result" id="loops-result" aria-live="polite"></div>
+                    </div>
+                </div>
+
+                <div class="assess-content" id="rubric-tab">
+                    <h2>معايير التقييم</h2>
+
+                    <div class="rubric-container">
+                        <table class="rubric-table-full">
+                            <thead>
+                                <tr>
+                                    <th>المعيار</th>
+                                    <th>متقن</th>
+                                    <th>قريب من الإتقان</th>
+                                    <th>بحاجة إلى دعم</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>فهم المشكلة</strong></td>
+                                    <td>يحدد المدخلات والمخرجات والمعالجة بوضوح</td>
+                                    <td>يحدد جزءاً كبيراً منها مع بعض الغموض</td>
+                                    <td>لا يميز بين المطلوب وما يكتبه</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>اختيار البنية</strong></td>
+                                    <td>يختار شرطاً أو حلقة أو عملية حسابية بشكل مبرر</td>
+                                    <td>يختار بنية صحيحة جزئياً</td>
+                                    <td>يستخدم بنية لا تناسب المهمة</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>جودة الكود</strong></td>
+                                    <td>متغيرات واضحة وتسلسل منظم ورسائل مفهومة</td>
+                                    <td>الكود يعمل لكن فيه غموض أو ضعف تنظيم</td>
+                                    <td>الكود مشتت أو ناقص</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>التفسير الذاتي</strong></td>
+                                    <td>يشرح لماذا استخدم كل خطوة</td>
+                                    <td>يصف ما فعل دون تفسير كامل</td>
+                                    <td>ينسخ الحل دون شرح</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="rubric-notes">
+                        <h3>ملاحظات تربوية</h3>
+                        <ul>
+                            <li>التغذية الراجعة تعطي الطالب ما هو الناقص بنيوياً، لا مجرد "خطأ".</li>
+                            <li>التلميحات متدرجة حتى يبقى الطالب مشاركاً في الحل.</li>
+                            <li>نجاح المهمة يعني أن الطالب يستطيع تفسيرها، لا فقط تشغيلها.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="assess-content" id="analytics-tab">
+                    <h2>تحليلات التقدم</h2>
+
+                    <div class="analytics-grid">
+                        <div class="analytics-card" data-symbol="◌">
+                            <h3>نتائج الاختبارات</h3>
+                            <canvas id="quizChart" width="400" height="300"></canvas>
+                        </div>
+                        <div class="analytics-card" data-symbol="↗">
+                            <h3>تقدم المهام التطبيقية</h3>
+                            <canvas id="tasksChart" width="400" height="300"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="analytics-summary">
+                        <h3>ملخص الأداء</h3>
+                        <div class="summary-stats">
+                            <div class="stat-card">
+                                <div class="stat-value" id="totalScore">0</div>
+                                <div class="stat-label">إجمالي النقاط</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-value" id="completedQuizzes">0</div>
+                                <div class="stat-label">اختبارات منجزة</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-value" id="completedTasks">0</div>
+                                <div class="stat-label">مهام متقنة</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-value" id="averageScore">0%</div>
+                                <div class="stat-label">المتوسط</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4 class="footer-title">التقييمات</h4>
+                    <p class="footer-description">صفحة تقيس الفهم البنيوي وتدعم الطالب بتلميحات وتغذية راجعة قابلة للاستخدام.</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 الإنترنت في خدمة المعلم - جميع الحقوق محفوظة</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/vendor/three-fallback.min.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script src="assets/js/three-scene.js"></script>
+    <script src="assets/js/assess.js"></script>
+</body>
+</html>
+
+

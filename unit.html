@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="وحدة تعلم C للمبتدئين ضمن مسار تعلم متكامل: تعلم، تدريب، AI، تطبيق، تقييم، تأمل.">
+    <title>وحدة تعلم C - مسار تعلم متكامل</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/themes.css">
+    <link rel="stylesheet" href="assets/css/unit.css">
+</head>
+<body>
+    <a class="skip-link" href="#mainContent">تخطي إلى المحتوى الرئيسي</a>
+
+    <header class="header" id="header">
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-brand">
+                    <div class="logo">C التعليمية</div>
+                    <span class="logo-subtitle">الإنترنت في خدمة المعلم</span>
+                </div>
+                <button class="nav-toggle" aria-label="قائمة التنقل" id="navToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html" class="nav-link">الرئيسية</a></li>
+                    <li><a href="unit.html" class="nav-link active">الوحدة التعليمية</a></li>
+                    <li><a href="ai.html" class="nav-link">مساعد الذكاء الاصطناعي</a></li>
+                    <li><a href="assess.html" class="nav-link">التقييمات</a></li>
+                    <li><a href="lab3d.html" class="nav-link">مختبر البرمجة بالكتل</a></li>
+                    <li><a href="about.html" class="nav-link">حول المشروع</a></li>
+                </ul>
+                <button class="theme-toggle" id="themeToggle" aria-label="تبديل الثيم">
+                    <span class="theme-icon">🌙</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main id="mainContent" tabindex="-1">
+        <nav class="breadcrumb">
+            <div class="container">
+                <ul class="breadcrumb-list">
+                    <li class="breadcrumb-item"><a href="index.html">الرئيسية</a></li>
+                    <li class="breadcrumb-separator">/</li>
+                    <li class="breadcrumb-item active">الوحدة التعليمية</li>
+                </ul>
+            </div>
+        </nav>
+
+        <section class="unit-header">
+            <div class="container">
+                <h1 class="unit-title">مسار تعلم C للمبتدئين</h1>
+                <p class="unit-subtitle">الوحدة لم تعد مجموعة شاشات منفصلة. هي الآن رحلة تعلم واحدة تبدأ بالفهم وتنتهي بمنتج برمجي قابل للتفسير والتقييم.</p>
+                <div class="unit-progress">
+                    <div class="progress-info">
+                        <span>التقدم في المسار</span>
+                        <span class="progress-value" id="unitProgressValue">0%</span>
+                    </div>
+                    <div class="progress-bar-large">
+                        <div class="progress-fill-large" id="unitProgressFill"></div>
+                    </div>
+                </div>
+                <div class="section-cue tone-secondary">
+                    <div class="cue-symbol">◎</div>
+                    <div class="cue-copy">
+                        <span class="cue-label">إشارة الوحدة</span>
+                        <p>أفضل تجربة هنا تبدأ بالفهم الهادئ، ثم التدريب القصير، ثم الانتقال المنظّم إلى AI والمختبر والتقييم.</p>
+                        <div class="cue-points">
+                            <span class="cue-point">افهم أولاً</span>
+                            <span class="cue-point">درّب سريعاً</span>
+                            <span class="cue-point">فسّر ذاتياً</span>
+                            <span class="cue-point">طبّق بثقة</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="unit-overview">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">بطاقة الوحدة</h2>
+                    <p class="section-description">كل عنصر هنا يوضح للطالب ماذا سيتعلم، كم سيستغرق، وما المطلوب منه في النهاية.</p>
+                </div>
+                <div class="overview-grid">
+                    <article class="resource-card" data-symbol="◌">
+                        <h3>الفئة المستهدفة</h3>
+                        <p>طلبة المرحلة الثانوية أو الجامعية المبتدئون في البرمجة النصية، وخاصة من ينتقلون من التفكير العام إلى كتابة كود منظم.</p>
+                    </article>
+                    <article class="resource-card" data-symbol="◎">
+                        <h3>المعرفة السابقة</h3>
+                        <p>مفهوم الحاسوب، أوامر إدخال وإخراج بسيطة، والقدرة على تتبع خطوات الحل لفظياً قبل كتابتها برمجياً.</p>
+                    </article>
+                    <article class="resource-card" data-symbol="↗">
+                        <h3>الزمن</h3>
+                        <p>حصة إلى حصتين: 90 إلى 120 دقيقة، مع إمكانية تقسيم المسار إلى تعلم داخل الصف وتطبيق في المختبر.</p>
+                    </article>
+                    <article class="resource-card" data-symbol="✦">
+                        <h3>الأهداف</h3>
+                        <p>فهم بنية برنامج C، التعامل مع المتغيرات والإدخال والإخراج، وبناء حلول أولية باستخدام العمليات والشروط والحلقات.</p>
+                    </article>
+                    <article class="resource-card" data-symbol="⌘">
+                        <h3>التعلم المتوقع</h3>
+                        <p>أن يفسر الطالب لماذا استخدم كل أمر، لا أن ينسخ الكود فقط. كل مرحلة تتطلب تفسيراً أو قراراً أو تطبيقاً.</p>
+                    </article>
+                    <article class="resource-card" data-symbol="▣">
+                        <h3>التُـنتَج النهائي</h3>
+                        <p>برنامج بسيط يحل مشكلة حقيقية: حساب معدل درجات، آلة حاسبة، قرار شرطي، أو تكرار منظم باستخدام حلقة.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="learning-path-banner">
+            <div class="container">
+                <div class="path-steps">
+                    <span class="path-step">1. التعلم</span>
+                    <span class="path-step">2. التدريب</span>
+                    <span class="path-step">3. AI للفهم</span>
+                    <span class="path-step">4. التطبيق</span>
+                    <span class="path-step">5. التقييم</span>
+                    <span class="path-step">6. التأمل</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="lesson-modes">
+            <div class="container">
+                <div class="modes-tabs" aria-label="مراحل المسار">
+                    <button class="mode-tab active" data-mode="learn">
+                        <span class="tab-icon">📘</span>
+                        <span class="tab-label">التعلم</span>
+                    </button>
+                    <button class="mode-tab" data-mode="practice">
+                        <span class="tab-icon">✍️</span>
+                        <span class="tab-label">التدريب</span>
+                    </button>
+                    <button class="mode-tab" data-mode="ai">
+                        <span class="tab-icon">🤖</span>
+                        <span class="tab-label">AI للفهم</span>
+                    </button>
+                    <button class="mode-tab" data-mode="apply">
+                        <span class="tab-icon">🧩</span>
+                        <span class="tab-label">التطبيق</span>
+                    </button>
+                    <button class="mode-tab" data-mode="assess">
+                        <span class="tab-icon">📝</span>
+                        <span class="tab-label">التقييم</span>
+                    </button>
+                    <button class="mode-tab" data-mode="reflect">
+                        <span class="tab-icon">💭</span>
+                        <span class="tab-label">التأمل</span>
+                    </button>
+                </div>
+
+                <div class="mode-content active" id="learn-mode">
+                    <div class="mode-header">
+                        <h2>مرحلة التعلم</h2>
+                        <p class="mode-description">يبني الطالب نموذجاً ذهنياً واضحاً قبل أن يكتب الكود أو يطلب مساعدة من الذكاء الاصطناعي.</p>
+                    </div>
+                    <div class="inline-hint">
+                        <span class="hint-symbol">✦</span>
+                        <p>إذا استطعت شرح الفكرة بكلماتك قبل كتابة أي سطر، فأنت على الطريق الصحيح. لا تنتقل إلى AI أو التطبيق إلا بعد تكوين هذا الفهم الأولي.</p>
+                    </div>
+
+                    <div class="lesson-section">
+                        <h3>ما الذي يجب أن يفهمه الطالب هنا؟</h3>
+                        <ul class="objectives-list">
+                            <li>أن برنامج C يبدأ من <code>Main()</code> ويعمل بخطوات متسلسلة.</li>
+                            <li>أن <code>Console.WriteLine</code> للإخراج و<code>Console.ReadLine</code> للإدخال.</li>
+                            <li>أن المتغير يخزن قيمة يمكن استخدامها لاحقاً في الحساب أو القرار.</li>
+                            <li>أن الشروط والحلقات أدوات لحل مشكلات واقعية وليست أوامر منعزلة.</li>
+                        </ul>
+                    </div>
+
+                    <div class="lesson-section">
+                        <h3>المفاهيم الأساسية</h3>
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <div class="timeline-marker"></div>
+                                <div class="timeline-content">
+                                    <h4>1. بنية البرنامج</h4>
+                                    <p>الطالب يتعرف على أن كل برنامج يحتاج نقطة بداية واضحة. هذا يمنحه تصوراً عن مكان كتابة التعليمات ولماذا تنفذ بهذا الترتيب.</p>
+                                    <div class="code-block"><pre><code>using System;
+
+class Program
+{
+    static void Main()
+    {
+        Console.WriteLine("مرحباً");
+    }
+}</code></pre></div>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-marker"></div>
+                                <div class="timeline-content">
+                                    <h4>2. الإدخال والإخراج</h4>
+                                    <p>قبل حل أي مسألة، على الطالب أن يميز بين ما يأخذه البرنامج من المستخدم وما يعرضه له بعد المعالجة.</p>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-marker"></div>
+                                <div class="timeline-content">
+                                    <h4>3. المتغيرات والحساب</h4>
+                                    <p>المتغيرات ليست أسماء فقط؛ هي أوعية معنى. اسم مثل <code>average</code> يوضح الغرض من القيمة ويساعد على تفسير الحل.</p>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-marker"></div>
+                                <div class="timeline-content">
+                                    <h4>4. القرار والتكرار</h4>
+                                    <p>إذا احتجنا المقارنة نستخدم شرطاً. وإذا احتجنا تكرار خطوة، نستخدم حلقة. هذا الربط بين الحاجة والأداة هو أساس الفهم.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lesson-section">
+                        <h3>فحص فهم سريع</h3>
+                        <div class="quiz-section">
+                            <div class="quiz-question">
+                                <p><strong>س1:</strong> لماذا نستخدم <code>Main()</code> في برنامج C؟</p>
+                                <div class="quiz-options">
+                                    <label><input type="radio" name="qLearn1" value="a"> لأنها تخزن المتغيرات</label>
+                                    <label><input type="radio" name="qLearn1" value="b"> لأنها نقطة بداية تنفيذ البرنامج</label>
+                                    <label><input type="radio" name="qLearn1" value="c"> لأنها تكرر الأوامر</label>
+                                </div>
+                            </div>
+                            <div class="quiz-question">
+                                <p><strong>س2:</strong> ما العلاقة بين الإدخال والإخراج في برنامج حساب المعدل؟</p>
+                                <div class="quiz-options">
+                                    <label><input type="radio" name="qLearn2" value="a"> كلاهما يطبعان النص فقط</label>
+                                    <label><input type="radio" name="qLearn2" value="b"> الإدخال يستقبل الدرجات والإخراج يعرض النتيجة النهائية</label>
+                                    <label><input type="radio" name="qLearn2" value="c"> الإدخال يحل الشرط والإخراج ينشئ الحلقة</label>
+                                </div>
+                            </div>
+                            <button class="btn btn-primary" type="button" data-check-quiz="learn">تحقق من الفهم</button>
+                            <div class="quiz-feedback" id="learn-feedback" aria-live="polite"></div>
+                        </div>
+                    </div>
+
+                    <div class="lesson-section">
+                        <h3>الانتقال إلى التدريب</h3>
+                        <p>إذا فهم الطالب العلاقة بين الخطوات، يصبح جاهزاً للتجريب الموجه. المرحلة التالية تطلب كتابة محاولات قصيرة قبل بناء مشروع كامل.</p>
+                        <div class="stage-actions">
+                            <button class="btn btn-primary" type="button" data-switch-stage="practice">انتقل إلى التدريب</button>
+                            <button class="btn btn-secondary complete-btn" data-mode="learn">أكملت مرحلة التعلم</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mode-content" id="practice-mode">
+                    <div class="mode-header">
+                        <h2>مرحلة التدريب</h2>
+                        <p class="mode-description">تدريبات صغيرة، مركزة، وقصيرة. الهدف هنا تثبيت المهارة الأساسية قبل توسيعها في التطبيق.</p>
+                    </div>
+
+                    <div class="lesson-section">
+                        <h3>تدريبات موجهة</h3>
+                        <div class="activities-grid">
+                            <div class="activity-card">
+                                <h4>تمرين 1: برنامج الترحيب</h4>
+                                <p>اطلب اسم المستخدم ثم اطبع رسالة ترحيب. هذا يثبت فهم الإدخال والإخراج وربط النص بمتغير.</p>
+                                <button class="btn btn-primary activity-btn" data-activity="greeting">ابدأ التمرين</button>
+                            </div>
+                            <div class="activity-card">
+                                <h4>تمرين 2: آلة حاسبة للجمع</h4>
+                                <p>اقرأ رقمين، خزنهما في متغيرين، ثم احسب الناتج واطبعه. التدريب هنا على التسلسل والحساب.</p>
+                                <button class="btn btn-primary activity-btn" data-activity="calculator">ابدأ التمرين</button>
+                            </div>
+                            <div class="activity-card">
+                                <h4>تمرين 3: متوسط ثلاث درجات</h4>
+                                <p>اقرأ ثلاث درجات، اجمعها، ثم اقسم على 3. هذا التمرين يمهد للسيناريو التطبيقي في المختبر.</p>
+                                <button class="btn btn-primary activity-btn" data-activity="average-grades">ابدأ التمرين</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lesson-section">
+                        <h3>محاولة حرة قصيرة</h3>
+                        <p>اكتب هنا حلاً أولياً لمسألة بسيطة. ليس المطلوب الكمال، بل إظهار كيف ترتب الخطوات بنفسك.</p>
+                        <div class="code-editor-section">
+                            <textarea class="code-editor" id="practice-editor" spellcheck="false">using System;
+
+class Program
+{
+    static void Main()
+    {
+        Console.Write("أدخل درجة: ");
+        string input = Console.ReadLine();
+        Console.WriteLine($"أدخلت: {input}");
+    }
+}</textarea>
+                            <div class="editor-actions">
+                                <button class="btn btn-primary" type="button" data-run-code="practice">تشغيل المحاكاة</button>
+                                <button class="btn btn-secondary" type="button" data-clear-code="practice">مسح</button>
+                            </div>
+                            <div class="code-output" id="practice-output">
+                                <h5>الناتج المتوقع أو المحاكى</h5>
+                                <pre id="practice-output-content"></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lesson-section">
+                        <h3>فحص الاستعداد للـ AI</h3>
+                        <div class="quiz-section">
+                            <div class="quiz-question">
+                                <p><strong>س1:</strong> قبل أن أسأل AI عن الكود، ما الذي يجب أن أستطيع شرحه بنفسي؟</p>
+                                <div class="quiz-options">
+                                    <label><input type="radio" name="qPractice1" value="a"> لون الأزرار في الصفحة</label>
+                                    <label><input type="radio" name="qPractice1" value="b"> هدف البرنامج والخطوات التي يفترض أن ينفذها</label>
+                                    <label><input type="radio" name="qPractice1" value="c"> اسم المتصفح فقط</label>
+                                </div>
+                            </div>
+                            <button class="btn btn-primary" type="button" data-check-quiz="practice">تحقق من الجاهزية</button>
+                            <div class="quiz-feedback" id="practice-feedback" aria-live="polite"></div>
+                        </div>
+                    </div>
+
+                    <div class="lesson-section">
+                        <h3>الانتقال إلى AI للفهم</h3>
+                        <p>الآن يصبح الذكاء الاصطناعي أداة لفهم ما كتبته أنت، وليس بديلاً عن التفكير. انتقل إلى المرحلة التالية واسأل: لماذا يعمل الحل بهذه الصورة؟</p>
+                        <div class="stage-actions">
+                            <button class="btn btn-primary" type="button" data-switch-stage="ai">انتقل إلى AI للفهم</button>
+                            <button class="btn btn-secondary complete-btn" data-mode="practice">أكملت مرحلة التدريب</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mode-content" id="ai-mode">
+                    <div class="mode-header">
+                        <h2>مرحلة AI للفهم</h2>
+                        <p class="mode-description">الذكاء الاصطناعي هنا يشرح، يفكك، ويسأل الطالب أن يفسر بنفسه. الهدف هو الفهم لا النسخ.</p>
+                    </div>
+
+                    <div class="lesson-section">
+                        <h3>كيف يستخدم الطالب AI تربوياً؟</h3>
+                        <ul class="objectives-list">
+                            <li>يصف المشكلة أولاً بكلماته قبل طلب الحل أو الشرح.</li>
+                            <li>يطلب مثالاً قريباً من سيناريوهاته: معدل، آلة حاسبة، شرط، حلقة.</li>
+                            <li>بعد كل إجابة من AI يجيب عن السؤال: <strong>ماذا تعلّمت؟</strong></li>
+                            <li>يشرح لماذا اختار أمراً معيناً مثل <code>if</code> أو <code>for</code> أو متغيراً محدداً.</li>
+                        </ul>
+                    </div>
+
+                    <div class="lesson-section">
+                        <h3>أسئلة جاهزة للفهم</h3>
+                        <div class="ai-modes">
+                            <a class="btn btn-primary" href="ai.html?mode=explain&prompt=اشرح لي كيف أفكر في برنامج لحساب معدل ثلاث درجات خطوة بخطوة">افهم برنامج المعدل</a>
+                            <a class="btn btn-primary" href="ai.html?mode=generate&prompt=أعطني مثالاً بسيطاً على آلة حاسبة تجمع رقمين ثم اسألني ماذا تعلمت">حل مسألة الآلة الحاسبة</a>
+                            <a class="btn btn-primary" href="ai.html?mode=debug&prompt=فسر لي كيف أعرف أنني أحتاج شرط if وليس حلقة for">متى أستخدم if؟</a>
+                            <a class="btn btn-primary" href="ai.html?mode=improve&prompt=ساعدني على تفسير برنامج يكرر الأعداد من 1 إلى 10 بلغة بسيطة">فسر استخدام الحلقة</a>
+                        </div>
+                    </div>
+
+                    <div class="lesson-section">
+                        <h3>ما المطلوب من الطالب قبل الانتقال؟</h3>
+                        <div class="rubric-section">
+                            <table class="rubric-table">
+                                <thead>
+                                    <tr>
+                                        <th>السلوك المطلوب</th>
+                                        <th>لماذا هو مهم؟</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>أكتب سؤالي بدقة</td>
+                                        <td>حتى أتأكد أنني أفهم المشكلة لا أن أطلب جواباً عاماً.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>أعيد الشرح بكلماتي</td>
+                                        <td>لأن الفهم الحقيقي يظهر عندما أستطيع التفسير، لا عندما أنسخ النص.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>أربط الشرح بمهمة لاحقة</td>
+                                        <td>حتى ينتقل التعلم من الفهم إلى التطبيق في المختبر.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="lesson-section">
+                        <h3>الانتقال إلى التطبيق</h3>
+                        <p>بعد أن يشرح الطالب الحل بكلماته، ينتقل إلى المختبر لبناء حل باستخدام الكتل، مع مسار موجه ورموز قليلة لكل سيناريو.</p>
+                        <div class="stage-actions">
+                            <a href="ai.html?mode=explain" class="btn btn-primary">افتح صفحة AI</a>
+                            <button class="btn btn-secondary complete-btn" data-mode="ai">أكملت مرحلة AI</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mode-content" id="apply-mode">
+                    <div class="mode-header">
+                        <h2>مرحلة التطبيق</h2>
+                        <p class="mode-description">ينتقل الطالب من الفهم إلى الإنتاج. كل سيناريو يطلب حلاً واضحاً ويقود مباشرة إلى المختبر الموجه.</p>
+                    </div>
+                    <div class="section-cue tone-warm">
+                        <div class="cue-symbol">↗</div>
+                        <div class="cue-copy">
+                            <span class="cue-label">قبل فتح المختبر</span>
+                            <p>اختر سيناريو واحداً فقط، ثم حدّد المدخلات والمخرجات والخطوة الحسابية أو الشرطية المطلوبة. هذا يقلل التشتت ويجعل البناء أسرع.</p>
+                            <div class="cue-points">
+                                <span class="cue-point">مدخلات</span>
+                                <span class="cue-point">معالجة</span>
+                                <span class="cue-point">إخراج</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lesson-section">
+                        <h3>اختر سيناريو تطبيقياً</h3>
+                        <div class="activities-grid">
+                            <div class="activity-card">
+                                <h4>معدل الدرجات</h4>
+                                <p>يدخل الطالب ثلاث درجات، يجمعها، ثم يحسب المتوسط ويعرضه.</p>
+                                <a class="btn btn-primary" href="lab3d.html?scenario=average">افتح المختبر</a>
+                            </div>
+                            <div class="activity-card">
+                                <h4>آلة حاسبة</h4>
+                                <p>إدخال رقمين وتنفيذ عملية حسابية بسيطة لفهم ترتيب الخطوات واستخدام المتغيرات.</p>
+                                <a class="btn btn-primary" href="lab3d.html?scenario=calculator">افتح المختبر</a>
+                            </div>
+                            <div class="activity-card">
+                                <h4>الشروط</h4>
+                                <p>قرار آلي: هل الدرجة ممتازة أم تحتاج دعماً؟ هنا يتعلم الطالب متى يستخدم <code>if</code>.</p>
+                                <a class="btn btn-primary" href="lab3d.html?scenario=conditions">افتح المختبر</a>
+                            </div>
+                            <div class="activity-card">
+                                <h4>الحلقات</h4>
+                                <p>تكرار منظم لطباعة الأعداد أو إنشاء جدول ضرب. هنا يدرك الطالب معنى التكرار بدلاً من تكرار السطور يدوياً.</p>
+                                <a class="btn btn-primary" href="lab3d.html?scenario=loops">افتح المختبر</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lesson-section">
+                        <h3>ما التُـنتَج المتوقع من التطبيق؟</h3>
+                        <ul class="objectives-list">
+                            <li>برنامج يقرأ بيانات صحيحة من المستخدم.</li>
+                            <li>معالجة واضحة باستخدام عملية حسابية أو شرط أو حلقة.</li>
+                            <li>إخراج مفهوم يشرح النتيجة، لا قيمة مبهمة فقط.</li>
+                            <li>قدرة الطالب على تبرير ترتيب الكتل أو الأسطر المستخدمة.</li>
+                        </ul>
+                    </div>
+
+                    <div class="lesson-section">
+                        <h3>الانتقال إلى التقييم</h3>
+                        <p>بعد بناء الحل، تأتي مرحلة التقييم للتأكد من الفهم البنيوي: هل الكود مجرد نتيجة صحيحة، أم أنه منظم ويعكس فهماً فعلياً؟</p>
+                        <div class="stage-actions">
+                            <button class="btn btn-primary" type="button" data-switch-stage="assess">انتقل إلى التقييم</button>
+                            <button class="btn btn-secondary complete-btn" data-mode="apply">أكملت مرحلة التطبيق</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mode-content" id="assess-mode">
+                    <div class="mode-header">
+                        <h2>مرحلة التقييم</h2>
+                        <p class="mode-description">التقييم هنا يركز على التغذية الراجعة، التلميح التدريجي، وفحص بنية الحل وليس فقط النتيجة النهائية.</p>
+                    </div>
+
+                    <div class="lesson-section">
+                        <h3>ما الذي سيتم تقييمه؟</h3>
+                        <ul class="objectives-list">
+                            <li>هل حدد الطالب المدخلات والمخرجات بشكل صحيح؟</li>
+                            <li>هل استخدم بنية مناسبة: متغيرات، عمليات، شرط، أو حلقة؟</li>
+                            <li>هل يستطيع تفسير اختياره للحل؟</li>
+                            <li>هل يستفيد من التلميحات لتحسين الحل بدلاً من انتظار الإجابة كاملة؟</li>
+                        </ul>
+                    </div>
+
+                    <div class="lesson-section">
+                        <h3>مسار التقييم المقترح</h3>
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <div class="timeline-marker"></div>
+                                <div class="timeline-content">
+                                    <h4>اختبار مفاهيمي قصير</h4>
+                                    <p>يتحقق من الفهم: لماذا نستخدم <code>Main</code>؟ متى نحتاج شرطاً؟ متى نحتاج تكراراً؟</p>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-marker"></div>
+                                <div class="timeline-content">
+                                    <h4>مهام عملية حقيقية</h4>
+                                    <p>يطبق الطالب سيناريوهات: متوسط، آلة حاسبة، شروط، حلقات، مع تغذية راجعة بنيوية.</p>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-marker"></div>
+                                <div class="timeline-content">
+                                    <h4>تحسين الحل</h4>
+                                    <p>إذا كانت البنية ناقصة، يحصل الطالب على تلميحات تدريجية ثم يعيد المحاولة.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lesson-section">
+                        <h3>ابدأ التقييم</h3>
+                        <div class="stage-actions">
+                            <a href="assess.html" class="btn btn-primary">افتح صفحة التقييم</a>
+                            <button class="btn btn-secondary complete-btn" data-mode="assess">أكملت مرحلة التقييم</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mode-content" id="reflect-mode">
+                    <div class="mode-header">
+                        <h2>مرحلة التأمل</h2>
+                        <p class="mode-description">التأمل هو ما يحول النشاط إلى تعلم ثابت. هنا يصف الطالب ما فهمه، ما الذي ما زال يربكه، وكيف سيستخدمه لاحقاً.</p>
+                    </div>
+
+                    <div class="lesson-section">
+                        <h3>أسئلة التأمل</h3>
+                        <ul class="ai-questions">
+                            <li>ماذا تعلمت عن ترتيب خطوات الحل في C؟</li>
+                            <li>أي جزء أصبح أوضح بعد استخدام AI أو المختبر؟</li>
+                            <li>متى سأستخدم شرطاً، ومتى سأستخدم حلقة؟</li>
+                            <li>ما المهمة التي أستطيع الآن إنجازها وحدي؟</li>
+                        </ul>
+                    </div>
+
+                    <div class="lesson-section">
+                        <h3>اكتب تأملك</h3>
+                        <div class="reflection-form">
+                            <label for="reflectionSummary">ماذا تعلمت؟</label>
+                            <textarea id="reflectionSummary" class="message-input reflection-input" rows="4" placeholder="اكتب الفكرة الرئيسية التي أصبحت تفهمها الآن..."></textarea>
+
+                            <label for="reflectionTransfer">أين ستستخدم هذا الفهم في مهمة لاحقة؟</label>
+                            <textarea id="reflectionTransfer" class="message-input reflection-input" rows="4" placeholder="مثال: سأستخدم الحلقات في جدول الضرب، وسأستخدم الشرط في فحص النجاح أو الرسوب..."></textarea>
+
+                            <div class="stage-actions">
+                                <button class="btn btn-primary" type="button" id="saveReflection">حفظ التأمل</button>
+                                <button class="btn btn-secondary complete-btn" data-mode="reflect">إنهاء الوحدة</button>
+                            </div>
+                            <div class="quiz-feedback" id="reflectionStatus" aria-live="polite"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="resources-section">
+            <div class="container">
+                <h2 class="section-title">موارد داعمة للمسار</h2>
+                <div class="resources-grid">
+                    <div class="resource-card" data-symbol="◌">
+                        <h3>خطة العمل</h3>
+                        <p>ملف نصي يلخص تسلسل التعلم: فهم، تدريب، AI، تطبيق، تقييم، تأمل.</p>
+                        <button class="btn btn-secondary" type="button" data-download-resource="workflow">تحميل</button>
+                    </div>
+                    <div class="resource-card" data-symbol="✦">
+                        <h3>أسئلة AI التربوية</h3>
+                        <p>قائمة بأسئلة تساعد الطالب على استخدام الذكاء الاصطناعي للفهم وليس للنسخ.</p>
+                        <button class="btn btn-secondary" type="button" data-download-resource="ai-prompts">تحميل</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4 class="footer-title">C التعليمية</h4>
+                    <p class="footer-description">منصة تعلم تبني الفهم ثم تنقله إلى التطبيق والتقييم والتأمل.</p>
+                </div>
+                <div class="footer-section">
+                    <h4 class="footer-title">تابع المسار</h4>
+                    <ul class="footer-links">
+                        <li><a href="ai.html">AI للفهم</a></li>
+                        <li><a href="lab3d.html">المختبر</a></li>
+                        <li><a href="assess.html">التقييم</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 الإنترنت في خدمة المعلم - جميع الحقوق محفوظة</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/vendor/three-fallback.min.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script src="assets/js/three-scene.js"></script>
+    <script src="assets/js/unit.js"></script>
+</body>
+</html>
+
+
